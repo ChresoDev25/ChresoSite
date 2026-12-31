@@ -1,0 +1,372 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+
+/* Palette sampled from the Chreso University coat of arms:
+   tree teal-green, Zambia flag green, parchment shield, book gold,
+   ribbon/flag crimson, sky-blue flag. */
+:root{
+  --g:#155c46;
+  --d:#06403a;
+  --leaf:#3d8c3a;
+  --flag:#008335;
+  --paper:#fff8eb;
+  --parchment:#ffe8a5;
+  --gold:#c5a65a;
+  --gold-bright:#e4c25a;
+  --crimson:#d12c1e;
+  --crimson-deep:#9e2a1e;
+  --sky:#09aee6;
+  --ink:#1a2e28;
+  --line:#ead9a8;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',Arial,sans-serif;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:4px}
+.wrap{width:min(1160px,calc(100% - 72px));margin:auto}
+.skip{position:absolute;top:-70px;left:12px;background:white;padding:12px;z-index:9}
+.skip:focus{top:10px}
+
+.utility{height:34px;background:var(--d);color:#d4e8dc;font-size:9px;letter-spacing:1.4px}
+.utility-in{height:100%;display:flex;justify-content:space-between;align-items:center}
+.utility i{color:var(--gold-bright);font-style:normal}
+.utility a{font-size:9px;letter-spacing:.2px}
+
+header{height:82px;background:var(--paper);position:relative;z-index:4;border-bottom:1px solid var(--line)}
+.nav-in{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;color:var(--g)}
+.seal{width:48px;height:48px;display:grid;place-items:center;flex-shrink:0}
+.seal img{width:48px;height:48px;object-fit:contain;display:block}
+.brand>span:last-child{display:flex;flex-direction:column;font-size:13px;font-weight:700;letter-spacing:2px;line-height:1.15}
+.brand>span:last-child b{font-size:9px;letter-spacing:2px}
+.brand small{font-size:8px;letter-spacing:.3px;font-weight:400;color:#7a6a3d;margin-top:3px}
+.nav-in nav{height:100%;display:flex;align-items:center;gap:28px;font-size:11px;color:#3d5348}
+.nav-in nav>a:not(.nav-cta):hover{color:var(--crimson)}
+.nav-cta{background:var(--crimson);color:white;padding:13px 16px;font-weight:600}
+.nav-cta:hover{background:var(--crimson-deep)}
+.menu{display:none}
+
+.hero{height:565px;position:relative;overflow:hidden;background:#155c46;color:white}
+.hero>img,.shade{position:absolute;inset:0;width:100%;height:100%}
+.hero>img{object-fit:cover;object-position:center 47%;filter:saturate(.7)}
+.shade{background:linear-gradient(90deg,#06403ae8,#155c46c4 44%,#09aee620),linear-gradient(0deg,#06403a80,transparent 25%)}
+.hero-in{height:100%;position:relative;display:flex;align-items:center}
+.hero-in>div{max-width:650px}
+.eyebrow{margin:0 0 14px;color:var(--crimson-deep);font-size:9px;letter-spacing:2px;font-weight:700}
+.light{color:var(--parchment)}
+.hero h1,.campus h2{margin:0;color:white;font:400 clamp(48px,6vw,72px)/1.07 var(--serif);letter-spacing:-1.3px}
+.hero h1 em,.campus h2 em{color:var(--gold-bright);font-weight:400}
+.lede{max-width:440px;font-size:13px;line-height:1.85;color:#eef6ee;margin:19px 0 24px}
+.button{display:inline-block;padding:14px 17px;font-size:10px;font-weight:700;transition:transform .2s,background .2s}
+.button:hover{transform:translateY(-2px)}
+.gold{background:var(--gold-bright);color:#155c46}
+.gold:hover{background:var(--parchment)}
+.text-link{margin-left:24px;font-size:10px;font-weight:600;color:var(--parchment)}
+.hero-in aside{position:absolute;right:5px;bottom:60px;display:flex;gap:9px;align-items:center;color:var(--gold-bright);font-size:23px}
+.hero-in aside span{font:12px/1.6 var(--serif);color:#eef6ee}
+.hero-in aside b{font-weight:400;color:var(--gold-bright)}
+.scroll{position:absolute;left:max(36px,calc((100vw - 1160px)/2));bottom:20px;font-size:8px;letter-spacing:1.4px;color:var(--parchment)}
+
+.intro{padding:80px 0;background:#fffdf6}
+.intro-in{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}
+.intro h2,.heading h2,.admission-in h2{font:400 42px/1.18 var(--serif);color:var(--g);margin:0}
+.intro h2 em,.heading h2 em,.admission-in h2 em,.closing h2 em{color:var(--crimson);font-weight:400}
+.intro-copy{border-left:3px solid var(--gold);padding-left:22px}
+.intro-copy p,.heading>p,.admission-in>div>p:not(.eyebrow){font-size:12px;line-height:1.9;color:#5c6b62;margin:0 0 16px;max-width:440px}
+.inline{font-size:10px;font-weight:700;color:var(--crimson)}
+
+.study{padding:76px 0}
+.heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:28px}
+.heading .eyebrow{margin-bottom:12px}
+.heading>p{max-width:320px;margin-bottom:2px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cards article{background:white;border:1px solid var(--line)}
+.art{height:138px;position:relative;display:grid;place-items:center;overflow:hidden}
+.art small{position:absolute;left:13px;top:13px;font-size:7px;letter-spacing:1.2px;color:#155c46}
+.art b{font:56px var(--serif);color:#155c46;z-index:1}
+.a1{background:#c8e8c4}
+.a2{background:var(--parchment)}
+.a3{background:#b6eaf8}
+.a4{background:#efe4b0}
+.a5{background:#f7c9c4}
+.a6{background:#e8d6a8}
+.card{padding:16px 17px 18px}
+.card label{font-size:8px;letter-spacing:1.5px;color:var(--crimson-deep);font-weight:700}
+.card h3{font:500 20px var(--serif);margin:7px 0;color:var(--g)}
+.card p{font-size:10px;line-height:1.7;color:#5f6d66;margin:0;min-height:50px}
+.card>a{display:inline-block;margin-top:12px;color:var(--crimson);font-size:9px;font-weight:700}
+.study-foot{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);margin-top:24px;padding-top:15px;color:#6b746c;font-size:9px}
+.study-foot a{color:var(--crimson);font-weight:700}
+
+.campus{display:grid;grid-template-columns:1fr 1fr;background:var(--d);color:white;min-height:350px}
+.campus>img{width:100%;height:100%;min-height:350px;object-fit:cover;filter:saturate(.75)}
+.campus>div{position:relative;padding:48px max(36px,calc((100vw - 1160px)/2)) 52px 48px}
+.campus h2{font-size:42px}
+.campus>div>p:not(.eyebrow){font-size:11px;line-height:1.85;color:#d4e8dc;max-width:380px;margin:14px 0 17px}
+.outline{border:1px solid var(--sky);color:white;padding:11px 14px}
+.outline:hover{background:var(--sky);color:#053447}
+.campus>div>small{position:absolute;right:22px;bottom:16px;color:var(--parchment);font-size:8px;letter-spacing:1px}
+
+.admissions{background:#fff3cc;padding:76px 0}
+.admission-in{display:grid;grid-template-columns:1fr .85fr;gap:80px;align-items:center}
+.admission-in h2{font-size:40px}
+.admission-in>div>p:not(.eyebrow){margin:13px 0 18px}
+.green{background:var(--flag);color:white}
+.green:hover{background:var(--leaf)}
+.admission-in aside{display:flex;gap:17px;border-left:3px solid var(--sky);padding:12px 0 12px 24px}
+.admission-in aside>span{font:28px var(--serif);color:var(--sky)}
+.admission-in aside h3{font:500 17px var(--serif);margin:2px 0 8px;color:var(--g)}
+.admission-in aside p{font-size:10px;line-height:1.8;color:#5f6d66;margin:0 0 10px}
+
+.closing{background:var(--g);color:white;padding:33px 0}
+.closing-in{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.closing .eyebrow{margin-bottom:8px}
+.closing h2{font:400 27px var(--serif);margin:0}
+.closing h2 em{color:var(--gold-bright)}
+
+footer{background:#042e2b;color:#eff6ef}
+.foot-main{display:grid;grid-template-columns:1.2fr .7fr 1fr .6fr;gap:25px;padding:33px 0 27px}
+.foot-brand{color:white}
+.foot-brand .seal{border:0}
+.foot-brand>span:last-child{color:white}
+.foot-brand small{color:#b7cfc4}
+.foot-main>div{display:flex;flex-direction:column;gap:8px;font-size:9px;color:#b7cfc4}
+.foot-main>div>b{color:var(--gold-bright);margin-bottom:3px}
+.foot-main>div a:hover{color:var(--parchment)}
+.foot-main>strong{justify-self:end;align-self:center;font:19px/1.35 var(--serif)}
+.foot-main>strong em{color:var(--gold-bright);font-weight:400}
+.foot-bottom{display:flex;justify-content:space-between;border-top:1px solid #ffffff24;padding:13px 0;color:#8fb3a6;font-size:8px}
+
+@media(max-width:760px){
+  .wrap{width:calc(100% - 40px)}
+  .utility{height:31px}
+  .utility-in>span{font-size:7px;letter-spacing:.7px}
+  .utility a{font-size:8px}
+  header{height:70px}
+  .seal,.seal img{width:40px;height:40px}
+  .brand>span:last-child{font-size:11px}
+  .menu{display:flex;width:39px;height:39px;background:none;border:0;flex-direction:column;justify-content:center;gap:5px;padding:8px}
+  .menu span{width:100%;height:1px;background:var(--g)}
+  .nav-in nav{display:none;position:absolute;left:0;right:0;top:70px;background:var(--paper);height:auto;padding:12px 20px 20px;box-shadow:0 10px 20px #155c4626;align-items:stretch;flex-direction:column;gap:0}
+  .nav-in nav.open{display:flex}
+  .nav-in nav>a:not(.nav-cta){padding:13px 0;border-bottom:1px solid var(--line)}
+  .nav-cta{margin-top:11px}
+  .hero{height:500px}
+  .hero>img{object-position:58% center}
+  .shade{background:linear-gradient(90deg,#06403ae0,#155c46c8 75%,#09aee640)}
+  .hero h1{font-size:45px}
+  .lede{font-size:12px}
+  .hero-in aside{right:3px;bottom:50px;font-size:19px}
+  .hero-in aside span{font-size:10px}
+  .scroll{left:20px}
+  .intro,.study,.admissions{padding:56px 0}
+  .intro-in{grid-template-columns:1fr;gap:20px}
+  .intro h2,.heading h2{font-size:35px}
+  .intro-copy{margin-left:2px;padding-left:15px}
+  .heading{align-items:start;flex-direction:column;gap:10px;margin-bottom:21px}
+  .cards{grid-template-columns:1fr;gap:13px}
+  .art{height:130px}
+  .card p{min-height:0}
+  .study-foot{align-items:start;flex-direction:column}
+  .campus{grid-template-columns:1fr}
+  .campus>img{height:225px;min-height:225px}
+  .campus>div{padding:36px 20px 58px}
+  .campus h2{font-size:36px}
+  .admission-in{grid-template-columns:1fr;gap:25px}
+  .admission-in h2{font-size:35px}
+  .admission-in aside{padding-left:16px}
+  .closing-in{align-items:start;flex-direction:column}
+  .foot-main{grid-template-columns:1fr 1fr;gap:22px 14px}
+  .foot-brand{grid-column:1/-1}
+  .foot-main>strong{justify-self:start;align-self:start}
+  .foot-bottom{gap:7px;flex-direction:column}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+/* Readability pass: larger supporting text while preserving the layout. */
+.utility{font-size:11px}.utility a{font-size:11px}.nav-in nav{font-size:13px}.eyebrow{font-size:11px}.hero .lede{font-size:16px}.button{font-size:12px}.text-link{font-size:12px}.scroll{font-size:10px}.intro-copy p,.heading>p,.admission-in>div>p:not(.eyebrow){font-size:15px}.inline{font-size:12px}.art small{font-size:9px}.card label{font-size:10px}.card h3{font-size:22px}.card p{font-size:13px}.card>a{font-size:12px}.study-foot{font-size:11px}.campus>div>p:not(.eyebrow){font-size:14px}.campus>div>small{font-size:10px}.admission-in aside h3{font-size:20px}.admission-in aside p{font-size:13px}.foot-main>div{font-size:11px}.foot-main>div>b{font-size:11px}.foot-bottom{font-size:10px}
+@media(max-width:760px){.utility-in>span{font-size:9px}.utility a{font-size:10px}.nav-in nav{font-size:14px}.eyebrow{font-size:10px}.hero .lede{font-size:14px}.text-link{font-size:11px}.intro-copy p,.heading>p,.admission-in>div>p:not(.eyebrow){font-size:14px}.card p{font-size:13px}.study-foot{font-size:10px}.campus>div>p:not(.eyebrow){font-size:13px}.admission-in aside p{font-size:12px}}
+/* Second readability pass: increase supporting text another step. */
+.utility{font-size:13px}.utility a{font-size:13px}.nav-in nav{font-size:15px}.eyebrow{font-size:12px}.hero .lede{font-size:18px}.button{font-size:14px}.text-link{font-size:14px}.scroll{font-size:11px}.intro-copy p,.heading>p,.admission-in>div>p:not(.eyebrow){font-size:17px}.inline{font-size:14px}.art small{font-size:10px}.card label{font-size:11px}.card h3{font-size:24px}.card p{font-size:15px}.card>a{font-size:14px}.study-foot{font-size:13px}.campus>div>p:not(.eyebrow){font-size:16px}.campus>div>small{font-size:11px}.admission-in aside h3{font-size:22px}.admission-in aside p{font-size:15px}.foot-main>div{font-size:13px}.foot-main>div>b{font-size:13px}.foot-bottom{font-size:12px}
+@media(max-width:760px){.utility-in>span{font-size:10px}.utility a{font-size:11px}.nav-in nav{font-size:15px}.eyebrow{font-size:11px}.hero .lede{font-size:16px}.button{font-size:13px}.text-link{font-size:12px}.intro-copy p,.heading>p,.admission-in>div>p:not(.eyebrow){font-size:16px}.card p{font-size:15px}.study-foot{font-size:12px}.campus>div>p:not(.eyebrow){font-size:15px}.admission-in aside p{font-size:14px}.foot-main>div{font-size:12px}}
+/* Multi-page university site */
+body>header{height:82px;background:var(--paper);position:relative;z-index:5}.crest{width:48px;height:48px;object-fit:contain}.brand small{max-width:230px}.nav-in nav{height:100%;display:flex;align-items:center;gap:20px;font-size:13px}.nav-in nav>a:not(.nav-cta):hover{color:#8a6d35}.nav-cta{padding:13px 16px}.page-hero{position:relative;min-height:370px;display:flex;align-items:center;overflow:hidden;background:#123b31;color:white}.page-hero>img,.page-shade{position:absolute;inset:0;width:100%;height:100%}.page-hero>img{object-fit:cover;object-position:center 43%;filter:saturate(.72)}.page-shade{background:linear-gradient(90deg,#09271fe8,#0c3025ba 55%,#0b281e42)}.page-hero-copy{position:relative;padding-top:62px;padding-bottom:62px}.page-hero h1{font:400 clamp(42px,5.4vw,66px)/1.12 var(--serif);margin:0;max-width:760px;color:white}.page-hero h1 em{font-weight:400;color:var(--gold)}.page-hero-copy>p:last-child{font-size:17px;line-height:1.7;max-width:650px;color:#e6e9df}.page-section{padding:75px 0;background:var(--paper)}.soft{background:#eeeee6}.section-intro{max-width:710px;margin-bottom:28px}.section-intro h2,.split h2,.contact-bottom h2{font:400 39px/1.2 var(--serif);color:var(--g);margin:0 0 13px}.section-intro h2 em,.split h2 em,.contact-bottom h2 em{color:#a38348;font-weight:400}.section-intro>p:not(.eyebrow),.split>div>p:not(.eyebrow){font-size:16px;line-height:1.8;color:#697970}.page-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.page-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);padding-bottom:20px}.page-card img{width:100%;height:190px;object-fit:cover}.page-card .eyebrow,.page-card h3,.page-card p,.page-card>b{margin-left:19px;margin-right:19px}.page-card .eyebrow{margin-top:17px;margin-bottom:8px}.page-card h3{font:500 22px var(--serif);margin-top:0;margin-bottom:8px;color:var(--g)}.page-card p{font-size:14px;line-height:1.65;color:#6b7972;margin-top:0}.page-card>b{font-size:13px;color:#86682e;margin-top:auto}.band{background:#174638;color:white;padding:42px 0}.band-in{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px}.band h2{font:400 36px/1.18 var(--serif);margin:0}.band h2 em{color:var(--gold)}.band-in>div>p:not(.eyebrow){font-size:15px;line-height:1.75;color:#d6dfd6}.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px}.feature-image{display:block;width:100%;max-height:510px;object-fit:cover}.value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.value-grid article,.mode-grid article{background:#fff;border:1px solid var(--line);padding:25px}.value-grid article>b,.mode-grid article>b{font:26px var(--serif);color:#b59b62}.value-grid h3,.mode-grid h3{font:500 22px var(--serif);color:var(--g);margin:13px 0 8px}.value-grid p,.mode-grid p{font-size:14px;line-height:1.7;color:#68776f}.notice{margin:0 0 25px;padding:17px 20px;background:#f3e8c8;border-left:4px solid #a88942;font-size:14px;line-height:1.7;color:#3e4a40}.programme-groups{display:grid;grid-template-columns:1fr 1fr;gap:18px}.programme-groups article{background:white;border:1px solid var(--line);padding:22px}.programme-groups h2{font:500 24px var(--serif);color:var(--g);margin:0 0 12px}.programme-groups ul{padding-left:20px;color:#53645b;font-size:15px;line-height:1.8}.programme-groups img{width:100%;height:210px;object-fit:cover;object-position:top;margin-top:12px}.source-note{font-size:13px;line-height:1.7;color:#65736b}.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:55px}.page-feature{margin-top:45px}.campus-list{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.campus-list article{background:white;border:1px solid var(--line);padding:22px;display:flex;gap:17px;align-items:start}.campus-list article>b{font:25px var(--serif);color:#ac9258}.campus-list h3{font:500 21px var(--serif);margin:0 0 5px;color:var(--g)}.campus-list p{margin:0;font-size:14px;color:#718078}.photo-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#fff}.photo-strip img{width:100%;height:300px;object-fit:cover}.admissions-layout{display:grid;grid-template-columns:1.2fr .8fr;align-items:start;gap:55px}.admissions-layout>div>p:not(.eyebrow){font-size:16px;line-height:1.8;color:#63736a}.admissions-layout h2{font:400 39px var(--serif);color:var(--g)}.admissions-layout h2 em{color:#a38348}.admissions-card{padding:25px;background:white;border:1px solid var(--line)}.admissions-card h3{font:500 22px var(--serif);color:var(--g);margin:0 0 10px}.admissions-card p,.admissions-card li{font-size:14px;line-height:1.7;color:#56665d}.admissions-card small{color:#78837d}.admissions-card>a{display:block;margin:9px 0;color:#795f2e;font-weight:600;font-size:14px}.admissions-card hr{border:0;border-top:1px solid var(--line);margin:20px 0}.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.contact-grid article{background:#fff;border:1px solid var(--line);padding:22px}.contact-grid h2{font:500 22px var(--serif);color:var(--g);margin:4px 0 10px}.contact-grid p:not(.eyebrow){font-size:14px;color:#697970;line-height:1.6}.contact-grid>a,.contact-grid article>a{display:block;margin:9px 0;font-size:14px;color:#78612f;font-weight:600;overflow-wrap:anywhere}.contact-grid .eyebrow{margin-bottom:8px}.contact-grid+.notice{margin-top:20px}.contact-note{margin-top:22px}.contact-bottom{display:grid;grid-template-columns:.7fr 1fr;gap:45px;align-items:center;margin-top:55px}.contact-bottom>img{width:100%;max-height:450px;object-fit:cover;object-position:top}.contact-bottom p:not(.eyebrow){font-size:15px;line-height:1.7;color:#68776f}
+@media(max-width:760px){body>header{height:70px}.crest{width:40px;height:40px}.brand small{font-size:8px}.nav-in nav{display:none;position:absolute;top:70px;left:0;right:0;height:auto;padding:12px 20px 20px;background:var(--paper);box-shadow:0 10px 20px #102d241c;align-items:stretch;flex-direction:column;gap:0}.nav-in nav.open{display:flex}.nav-in nav>a:not(.nav-cta){padding:13px 0;border-bottom:1px solid var(--line)}.nav-cta{margin-top:11px}.page-hero{min-height:320px}.page-hero-copy{padding-top:45px;padding-bottom:45px}.page-hero h1{font-size:41px}.page-hero-copy>p:last-child{font-size:15px}.page-section{padding:55px 0}.section-intro h2,.split h2,.contact-bottom h2{font-size:33px}.section-intro>p:not(.eyebrow),.split>div>p:not(.eyebrow){font-size:15px}.page-cards,.value-grid,.mode-grid,.campus-list,.contact-grid{grid-template-columns:1fr}.page-card img{height:210px}.band-in,.split,.admissions-layout,.contact-bottom{grid-template-columns:1fr;gap:24px}.band{padding:35px 0}.band h2{font-size:32px}.programme-groups{grid-template-columns:1fr}.programme-groups img{height:240px}.photo-strip{grid-template-columns:1fr}.photo-strip img{height:260px}.admissions-layout h2{font-size:33px}.contact-bottom{margin-top:36px}}
+
+/* Primary portal and service links */
+.nav-in nav{gap:12px;flex-wrap:wrap}.portal-wrap{position:relative}.portal-toggle,.nav-cta{font:600 13px var(--sans);color:#fff;background:var(--g);border:0;padding:12px 14px;cursor:pointer;white-space:nowrap}.portal-toggle span{margin-left:7px;color:var(--gold)}.portal-menu{display:none;position:absolute;z-index:20;top:calc(100% + 9px);left:0;min-width:220px;padding:7px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 28px #0b2b2430}.portal-menu.open{display:block}.portal-menu a{display:flex;justify-content:space-between;gap:14px;padding:11px 12px;color:var(--g);font-size:13px;white-space:nowrap}.portal-menu a:hover{background:#f1f0e8}.portal-menu a span{color:#92743b}.nav-cta:hover,.portal-toggle:hover{background:#245c4b}.apply-cta{background:#b18a3f}.apply-cta:hover{background:#957235}.payments-cta{background:#e7c779;color:#18392e}.payments-cta:hover{background:#f0d58f}
+@media(max-width:760px){.nav-in nav{gap:0;max-height:calc(100vh - 82px);overflow-y:auto}.portal-wrap{padding:10px 0;border-bottom:1px solid var(--line)}.portal-toggle{width:100%;text-align:left;display:flex;justify-content:space-between}.portal-menu{position:static;box-shadow:none;margin-top:6px}.nav-cta{display:block;text-align:center;margin-top:9px;padding:13px}.nav-in nav>a:not(.nav-cta){border-bottom:1px solid var(--line)} }
+
+/* Keep people visible in portrait and flyer imagery. */
+.page-feature>.feature-image{height:auto;max-height:none;object-fit:contain;object-position:center top;background:#fff}.contact-bottom>img{height:auto;max-height:none;object-fit:contain;object-position:center top}.page-card img{object-position:center 25%}.photo-strip img{object-position:center 24%}.campus>img{object-position:center 22%}.page-hero>img{object-position:center 25%}.programme-groups img{height:auto;max-height:520px;object-fit:contain;object-position:center top;background:#fff}
+@media(max-width:760px){.page-card img{object-position:center 20%}.photo-strip img{height:auto;max-height:420px;object-fit:contain;background:#fff}.campus>img{height:auto;max-height:440px;object-fit:contain;background:#fff}.page-hero>img{object-position:center 22%}}
+/* Clear programme catalogue without text embedded in poster images. */
+.programme-groups article{padding:25px 24px}.programme-groups .program-level{margin:0 0 8px;color:#8b713c;font:700 11px var(--sans);letter-spacing:1.2px}.programme-groups h2{margin-bottom:14px}.programme-groups ul{list-style:none;padding:0;margin:0}.programme-groups li{border-top:1px solid var(--line);padding:11px 0;font-size:15px;line-height:1.5;color:#34483e}.programme-groups li strong{display:block;font-weight:600}.programme-groups li span{display:block;margin-top:3px;color:#77837b;font-size:13px}.programme-details{display:grid;grid-template-columns:1fr 1fr;gap:44px}.programme-details h2{font:400 34px var(--serif);color:var(--g);margin:0 0 12px}.programme-details h2 em{color:#a38348}.programme-details p:not(.eyebrow){font-size:15px;line-height:1.8;color:#68776f}.programme-details .inline{display:inline-block;margin-top:6px}
+@media(max-width:760px){.programme-groups{grid-template-columns:1fr}.programme-groups li{font-size:15px}.programme-details{grid-template-columns:1fr;gap:28px}}
+/* Larger university wordmark and tagline for the header and footer. */
+.brand{gap:13px}.brand .crest{width:58px;height:58px}.brand>span:last-child{font-size:17px;letter-spacing:2.2px}.brand>span:last-child b{font-size:11px;letter-spacing:2.3px}.brand small{font-size:10px;letter-spacing:.25px;line-height:1.35}.foot-brand .crest{width:56px;height:56px}
+@media(max-width:760px){.brand{gap:10px}.brand .crest{width:48px;height:48px}.brand>span:last-child{font-size:15px;letter-spacing:1.8px}.brand>span:last-child b{font-size:10px;letter-spacing:1.9px}.brand small{font-size:9px;letter-spacing:0}.foot-brand .crest{width:48px;height:48px}}
+/* Bright green action for the application link. */
+.apply-cta{background:#22a447;color:#fff}.apply-cta:hover{background:#18883a}
+/* Professional visual system refresh */
+:root{--g:#0d493a;--d:#082e27;--paper:#fbfaf6;--gold:#e6bf67;--line:#e1e6df}
+body{font-size:16px;color:#20362f;line-height:1.6}a{transition:color .18s ease,background-color .18s ease,box-shadow .18s ease,transform .18s ease} .wrap{width:min(1240px,calc(100% - 80px))}
+body>header{min-height:110px;height:auto;border-bottom:1px solid #e4e7df;box-shadow:0 3px 12px #102b2410}.nav-in{min-height:110px;gap:28px}.brand{flex:0 0 auto}.nav-in nav{height:auto;max-width:860px;justify-content:flex-end;align-content:center;column-gap:13px;row-gap:8px;font-size:13px}.nav-in nav>a:not(.nav-cta){padding:9px 2px;font-weight:600}.nav-cta,.portal-toggle{border-radius:5px;padding:12px 15px;box-shadow:0 2px 4px #082e271c}.nav-cta:hover,.portal-toggle:hover{transform:translateY(-1px);box-shadow:0 5px 12px #082e2724}.portal-menu{border-radius:7px;overflow:hidden;padding:6px}.portal-menu a{border-radius:4px;font-size:14px;padding:12px}
+.page-hero{min-height:430px}.page-hero>img{filter:saturate(.78)}.page-shade{background:linear-gradient(90deg,#082820e8 0%,#0c3025bd 48%,#0b281e36 100%)}.page-hero-copy{padding-top:78px;padding-bottom:78px}.page-hero h1{font-size:clamp(44px,5.2vw,68px);line-height:1.1}.page-hero-copy>p:last-child{font-size:18px;max-width:680px}.eyebrow{font-size:11px;letter-spacing:2.1px}.page-section{padding:88px 0}.section-intro{max-width:760px;margin-bottom:36px}.section-intro h2,.split h2,.contact-bottom h2,.admissions-layout h2{font-size:clamp(34px,3.5vw,44px);line-height:1.17}.section-intro>p:not(.eyebrow),.split>div>p:not(.eyebrow){font-size:17px;line-height:1.8}.page-cards{gap:22px}.page-card{border:1px solid #e4e8e1;border-radius:10px;overflow:hidden;padding-bottom:24px;box-shadow:0 8px 22px #102b240d}.page-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #102b2419}.page-card img{height:220px}.page-card h3{font-size:25px}.page-card p{font-size:15px;line-height:1.7}.band{padding:55px 0}.band h2{font-size:40px}.band-in>div>p:not(.eyebrow){font-size:16px}.button{border-radius:5px;padding:15px 19px;font-size:13px}.gold{box-shadow:0 4px 10px #081e1830}.green{box-shadow:0 4px 10px #081e1820}.split{gap:70px}.feature-image{border-radius:10px;box-shadow:0 10px 28px #102b2415}.value-grid article,.mode-grid article{border-radius:9px;box-shadow:0 6px 18px #102b240a}.programme-groups{gap:20px}.programme-groups article{border-radius:9px;box-shadow:0 6px 18px #102b240a}.programme-groups h2{font-size:25px}.programme-groups li{font-size:16px;padding:13px 0}.programme-groups li span{font-size:14px}.programme-details h2{font-size:38px}.campus-list article,.contact-grid article{border-radius:9px;box-shadow:0 6px 18px #102b240a}.campus-list h3,.contact-grid h2{font-size:23px}.admissions-card{border-radius:9px;box-shadow:0 8px 24px #102b2410}.photo-strip{gap:8px;padding:8px}.photo-strip img{border-radius:6px}.foot-main{padding-top:44px;padding-bottom:36px}.foot-main>div{font-size:13px;gap:10px}.foot-bottom{font-size:11px;min-height:48px}
+@media(max-width:1050px){.wrap{width:calc(100% - 56px)}.nav-in{gap:16px}.nav-in nav{max-width:680px;column-gap:10px}.nav-cta,.portal-toggle{font-size:12px;padding:10px 11px}.brand .crest{width:51px;height:51px}.brand>span:last-child{font-size:15px}.brand>span:last-child b{font-size:10px}.brand small{font-size:9px}}
+@media(max-width:760px){.wrap{width:calc(100% - 40px)}body>header{min-height:72px;height:72px}.nav-in{min-height:72px}.brand .crest{width:46px;height:46px}.brand>span:last-child{font-size:15px}.brand>span:last-child b{font-size:10px}.brand small{font-size:9px}.nav-in nav{top:72px;max-height:calc(100vh - 72px);padding:14px 20px 22px}.nav-in nav>a:not(.nav-cta){padding:13px 3px;font-size:15px}.nav-cta,.portal-toggle{font-size:14px;padding:13px 15px}.portal-wrap{padding:9px 0}.page-hero{min-height:350px}.page-hero-copy{padding-top:55px;padding-bottom:55px}.page-hero h1{font-size:clamp(38px,10vw,48px)}.page-hero-copy>p:last-child{font-size:16px}.page-section{padding:58px 0}.section-intro{margin-bottom:24px}.section-intro h2,.split h2,.contact-bottom h2,.admissions-layout h2{font-size:35px}.section-intro>p:not(.eyebrow),.split>div>p:not(.eyebrow){font-size:16px}.page-cards{gap:16px}.page-card img{height:220px}.page-card h3{font-size:23px}.band{padding:40px 0}.band h2{font-size:34px}.band-in{gap:14px}.split{gap:26px}.feature-image{max-height:460px}.programme-groups article{padding:21px}.programme-groups h2{font-size:23px}.programme-groups li{font-size:15px}.programme-details{gap:25px}.photo-strip{grid-template-columns:1fr 1fr}.photo-strip img{height:220px}.foot-main{gap:24px 16px}.foot-bottom{font-size:10px}}
+@media(max-width:430px){.utility-in>span{font-size:8px}.utility a{font-size:9px}.brand{gap:8px}.brand .crest{width:40px;height:40px}.brand>span:last-child{font-size:13px;letter-spacing:1.4px}.brand>span:last-child b{font-size:9px;letter-spacing:1.4px}.brand small{font-size:8px}.page-hero{min-height:320px}.page-hero h1{font-size:37px}.photo-strip{grid-template-columns:1fr}.photo-strip img{height:auto;max-height:340px}.foot-main{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){a{transition:none!important}}
+/* Motion responds to scrolling and pointer movement. */
+.motion-ready .motion-item{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}.motion-ready .motion-item.motion-visible{opacity:1;transform:translateY(0)}.pointer-card{transform:perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg));transform-style:preserve-3d;transition:transform .16s ease,box-shadow .2s ease}.pointer-card:hover{box-shadow:0 14px 30px #102b2420}
+@media(prefers-reduced-motion:reduce){.motion-ready .motion-item,.pointer-card{opacity:1!important;transform:none!important;transition:none!important}}.page-card.pointer-card:hover{transform:perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)) translateY(-3px)}
+.home-link{font-weight:700!important;color:var(--g)}.home-link:hover{color:#987638}
+@media(max-width:760px){.nav-in nav>a.home-link{padding:13px 3px;font-size:15px;border-bottom:1px solid var(--line)}}
+
+.whatsapp-widget{position:fixed;right:24px;bottom:22px;z-index:30;display:flex;align-items:center;gap:10px;padding:12px 17px;border-radius:999px;background:#20b75a;color:#fff;box-shadow:0 8px 24px #052b1f45;font:700 13px var(--sans);transition:transform .18s ease,background .18s ease,box-shadow .18s ease}.whatsapp-widget:hover{background:#159447;transform:translateY(-3px);box-shadow:0 12px 28px #052b1f55}.whatsapp-widget svg{width:23px;height:23px;fill:currentColor}.whatsapp-widget:focus-visible{outline:3px solid #e6bf67;outline-offset:3px}@media(max-width:760px){.whatsapp-widget{right:14px;bottom:14px;padding:12px;width:50px;height:50px;justify-content:center}.whatsapp-widget span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}}@media(prefers-reduced-motion:reduce){.whatsapp-widget{transition:none}}
+
+/* Animated color ribbon and heartbeat around WhatsApp contact. */
+.whatsapp-widget{isolation:isolate;z-index:31;animation:whatsapp-heartbeat 1.65s ease-in-out infinite;box-shadow:0 0 0 2px #23c866,0 0 12px 3px #18d76e,0 7px 22px #052b1f45}.whatsapp-widget::before{content:"";position:absolute;z-index:-1;inset:-4px;border-radius:inherit;padding:3px;background:linear-gradient(110deg,#19c45a,#27d4c5,#6274ff,#e653b7,#ffb52e,#19c45a);background-size:300% 300%;animation:whatsapp-ribbon 4s linear infinite;filter:blur(2px);opacity:.95}.whatsapp-widget::after{content:"";position:absolute;z-index:-2;inset:-10px;border-radius:inherit;background:linear-gradient(110deg,#19c45a,#27d4c5,#6274ff,#e653b7,#ffb52e,#19c45a);background-size:300% 300%;animation:whatsapp-ribbon 4s linear infinite;filter:blur(12px);opacity:.7}@keyframes whatsapp-heartbeat{0%,100%{scale:1}8%{scale:1.035}16%{scale:1}24%{scale:1.025}34%,65%{scale:1}72%{scale:1.035}80%{scale:1}88%{scale:1.025}96%{scale:1}}@keyframes whatsapp-ribbon{0%{background-position:0% 50%}100%{background-position:300% 50%}}.whatsapp-widget:hover{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.whatsapp-widget,.whatsapp-widget::before,.whatsapp-widget::after{animation:none!important;scale:1!important}}
+/* Animated edge-only WhatsApp ribbon with a soft heartbeat pulse. */
+.whatsapp-widget{isolation:isolate;z-index:30;box-shadow:0 8px 24px #052b1f45}.whatsapp-widget::before{content:"";position:absolute;z-index:-1;inset:-4px;border-radius:inherit;padding:3px;background:conic-gradient(from 0deg,#24e36c,#24d5c4,#4f7cff,#c342ff,#ff4e91,#ffb238,#24e36c);filter:blur(5px);opacity:.92;animation:ribbon-turn 5s linear infinite,ribbon-heartbeat 1.55s ease-in-out infinite;pointer-events:none}.whatsapp-widget::after{content:"";position:absolute;z-index:-1;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from 0deg,#24e36c,#24d5c4,#4f7cff,#c342ff,#ff4e91,#ffb238,#24e36c);animation:ribbon-turn 5s linear infinite;pointer-events:none}.whatsapp-widget:hover::before{filter:blur(7px);opacity:1}@keyframes ribbon-turn{to{transform:rotate(1turn)}}@keyframes ribbon-heartbeat{0%,100%{transform:scale(1);opacity:.72}14%{transform:scale(1.07);opacity:1}28%{transform:scale(1);opacity:.8}42%{transform:scale(1.045);opacity:.96}58%{transform:scale(1);opacity:.76}}
+@media(prefers-reduced-motion:reduce){.whatsapp-widget::before,.whatsapp-widget::after{animation:none}.whatsapp-widget::before{opacity:.75}}/* Keep the animated ribbon transparent in the centre so it only frames the widget. */
+.whatsapp-widget::before,.whatsapp-widget::after{-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;z-index:0}.whatsapp-widget::before{animation:ribbon-heartbeat 1.55s ease-in-out infinite}.whatsapp-widget::after{animation:ribbon-turn 5s linear infinite}.whatsapp-widget svg,.whatsapp-widget span{position:relative;z-index:1}
+/* A single traveling highlight traces the WhatsApp widget perimeter. */
+.whatsapp-widget::before,.whatsapp-widget::after{background:conic-gradient(from 0deg,transparent 0deg 286deg,#16d976 306deg,#d4ffe3 320deg,#16d976 334deg,transparent 354deg 360deg);animation:ribbon-turn 2.4s linear infinite;pointer-events:none}.whatsapp-widget::before{inset:-6px;padding:5px;filter:blur(5px);opacity:.9}.whatsapp-widget::after{inset:-2px;padding:2px;filter:none;opacity:1}.whatsapp-widget:hover::before{filter:blur(6px);opacity:1}@keyframes ribbon-turn{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.whatsapp-widget::before,.whatsapp-widget::after{animation:none}}
+/* One color-shifting neon stroke travels the WhatsApp pill perimeter. */
+.whatsapp-widget{isolation:isolate;overflow:visible}
+.whatsapp-widget::before{content:"";position:absolute;z-index:2;inset:-5px;padding:3px;border-radius:inherit;background:conic-gradient(from 0deg,transparent 0deg 270deg,#17e98b 292deg,#38fff1 310deg,#ffffff 320deg,#bcff74 332deg,#ffd85b 343deg,#17e98b 353deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;filter:drop-shadow(0 0 4px #24f5b5);pointer-events:none;animation:whatsapp-edge-lap 2.4s linear infinite,whatsapp-edge-beat 1.45s ease-in-out infinite}
+.whatsapp-widget::after{display:none}
+@keyframes whatsapp-edge-lap{to{transform:rotate(1turn)}}
+@keyframes whatsapp-edge-beat{0%,100%{opacity:.62;filter:drop-shadow(0 0 2px #24f5b5)}14%{opacity:1;filter:drop-shadow(0 0 8px #3cffad)}28%{opacity:.72;filter:drop-shadow(0 0 3px #24f5b5)}42%{opacity:.98;filter:drop-shadow(0 0 7px #69fff0)}58%{opacity:.68;filter:drop-shadow(0 0 3px #24f5b5)}}
+@media(prefers-reduced-motion:reduce){.whatsapp-widget::before{animation:none;opacity:.9}}
+/* Animated color ribbon and heartbeat for the WhatsApp contact widget. */
+.whatsapp-widget{isolation:isolate;z-index:30}.whatsapp-widget::before{content:"";position:absolute;inset:-4px;border-radius:inherit;background:conic-gradient(from 0deg,#20d879,#00d9c6,#27a7ff,#8b5cf6,#f43f8e,#ffb326,#20d879);z-index:-2;animation:wa-ribbon 4.8s linear infinite}.whatsapp-widget::after{content:"";position:absolute;inset:-9px;border-radius:inherit;background:conic-gradient(from 0deg,#20d879,#00d9c6,#27a7ff,#8b5cf6,#f43f8e,#ffb326,#20d879);filter:blur(12px);opacity:.65;z-index:-3;animation:wa-ribbon 4.8s linear infinite,wa-heartbeat 1.7s ease-in-out infinite}.whatsapp-widget{animation:wa-heartbeat 1.7s ease-in-out infinite}.whatsapp-widget:hover{animation-play-state:paused}.whatsapp-widget:hover::before,.whatsapp-widget:hover::after{animation-play-state:paused}@keyframes wa-ribbon{to{transform:rotate(1turn)}}@keyframes wa-heartbeat{0%,44%,56%,100%{scale:1}48%{scale:1.07}52%{scale:.99}60%{scale:1.04}68%{scale:1}}
+@media(prefers-reduced-motion:reduce){.whatsapp-widget,.whatsapp-widget::before,.whatsapp-widget::after{animation:none!important}.whatsapp-widget::after{filter:blur(8px);opacity:.35}}
+/* Corrected WhatsApp ribbon: clipped rings stay wrapped around the pill. */
+.whatsapp-widget{position:fixed;overflow:visible;isolation:isolate;transform-origin:center;animation:wa-heartbeat 1.7s ease-in-out infinite}
+.whatsapp-widget::before,.whatsapp-widget::after{content:"";position:absolute;pointer-events:none;border-radius:inherit;background:conic-gradient(from 0deg,#23e878,#00d9c6,#28a7ff,#8658ed,#f43f8e,#ffb32c,#23e878);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
+.whatsapp-widget::before{inset:-4px;padding:3px;z-index:-1;filter:none;opacity:1;animation:wa-ribbon 4s linear infinite}
+.whatsapp-widget::after{inset:-8px;padding:7px;z-index:-2;filter:blur(10px);opacity:.55;animation:wa-ribbon 4s linear infinite,wa-heartbeat 1.7s ease-in-out infinite}
+.whatsapp-widget:hover{transform:none;animation-play-state:paused}.whatsapp-widget:hover::before,.whatsapp-widget:hover::after{animation-play-state:paused}
+@media(max-width:760px){.whatsapp-widget::before{inset:-4px;padding:3px}.whatsapp-widget::after{inset:-8px;padding:7px}}
+@media(prefers-reduced-motion:reduce){.whatsapp-widget,.whatsapp-widget::before,.whatsapp-widget::after{animation:none!important}.whatsapp-widget::after{filter:blur(7px);opacity:.35}}
+/* Final WhatsApp treatment: fixed lower-right pill with a stationary rainbow glow. */
+.whatsapp-widget{position:fixed!important;right:24px!important;bottom:22px!important;z-index:9999;transform-origin:center;animation:wa-heartbeat 1.7s ease-in-out infinite}
+.whatsapp-widget::before,.whatsapp-widget::after{content:"";position:absolute;pointer-events:none;border-radius:inherit;background:conic-gradient(#17d9d0,#318cff,#b94cff,#ff4f9a,#ffb52e,#62e65b,#17d9d0);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
+.whatsapp-widget::before{inset:-4px;padding:3px;z-index:-1;opacity:1;filter:drop-shadow(0 0 3px #39e7c5);animation:none}
+.whatsapp-widget::after{inset:-8px;padding:7px;z-index:-2;opacity:.72;filter:blur(9px);animation:wa-heartbeat 1.7s ease-in-out infinite}
+@media(max-width:760px){.whatsapp-widget{right:14px!important;bottom:14px!important}.whatsapp-widget::before{inset:-4px}.whatsapp-widget::after{inset:-8px}}
+@media(prefers-reduced-motion:reduce){.whatsapp-widget,.whatsapp-widget::before,.whatsapp-widget::after{animation:none!important}.whatsapp-widget::after{opacity:.5;filter:blur(7px)}}
+/* Flare-style multicolor WhatsApp glow, anchored with the button. */
+.whatsapp-widget{animation:wa-heartbeat 1.7s ease-in-out infinite}.whatsapp-widget::before{inset:-4px;padding:3px;filter:drop-shadow(0 0 4px #21ddc4);animation:none}.whatsapp-widget::after{inset:-15px;padding:11px;opacity:.82;filter:blur(15px) saturate(1.5) drop-shadow(0 0 11px #11d9c1) drop-shadow(0 0 15px #ff4f9a);animation:flare-glow 1.7s ease-in-out infinite;transform-origin:center}@keyframes flare-glow{0%,100%{opacity:.58;scale:.98;filter:blur(13px) saturate(1.35) drop-shadow(0 0 8px #11d9c1) drop-shadow(0 0 12px #ff4f9a)}48%{opacity:.95;scale:1.06;filter:blur(17px) saturate(1.7) drop-shadow(0 0 14px #11d9c1) drop-shadow(0 0 21px #ff4f9a)}}
+
+/* Fluid, touch-friendly layout adjustments across screen sizes. */
+html{scroll-padding-top:clamp(72px,9vw,112px)}body{overflow-x:hidden}img{max-width:100%}.wrap{width:min(1240px,calc(100% - clamp(32px,7vw,96px)))}.page-section{padding-block:clamp(48px,7vw,92px)}.page-hero{min-height:clamp(320px,39vw,470px)}.page-hero-copy{padding-block:clamp(44px,7vw,82px)}.page-hero h1{font-size:clamp(36px,5.2vw,68px)}.page-hero-copy>p:last-child{font-size:clamp(15px,1.35vw,18px)}.section-intro h2,.split h2,.contact-bottom h2,.admissions-layout h2{font-size:clamp(32px,3.5vw,44px)}.page-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.programme-groups{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}.programme-details{gap:clamp(24px,5vw,60px)}.page-card img{height:clamp(180px,20vw,240px)}.feature-image{height:auto}.page-card,.programme-groups article,.mode-grid article,.value-grid article,.contact-grid article{min-width:0}.button,.nav-cta,.portal-toggle{min-height:44px}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}body>header{height:72px;min-height:72px}.nav-in{min-height:72px;gap:10px}.brand{min-width:0}.brand>span:last-child{font-size:clamp(12px,3.8vw,15px)}.brand small{max-width:52vw;white-space:normal;line-height:1.2}.nav-in nav{width:100%;max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain}.page-cards,.programme-groups,.mode-grid,.value-grid,.campus-list,.contact-grid,.programme-details,.admissions-layout,.band-in,.split,.contact-bottom{grid-template-columns:1fr}.page-hero{min-height:clamp(310px,72vw,390px)}.page-hero-copy{padding-block:42px}.page-hero h1{font-size:clamp(35px,9vw,48px)}.page-hero-copy>p:last-child{max-width:95%;font-size:15px}.page-section{padding-block:48px}.section-intro{margin-bottom:22px}.page-card img{height:auto;aspect-ratio:16/10;object-fit:cover}.programme-groups article{padding:20px}.programme-groups li{overflow-wrap:anywhere}.programme-groups li strong{font-size:15px}.programme-groups li span{font-size:13px}.programme-details{gap:22px}.feature-image{width:100%;max-height:unset;object-fit:contain}.photo-strip{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.photo-strip img{height:auto;max-height:360px;object-fit:contain}.band{padding-block:34px}.band h2{font-size:clamp(30px,8vw,36px)}.foot-main{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-main>.brand{grid-column:1/-1}.foot-bottom{gap:8px;flex-wrap:wrap}.whatsapp-widget{right:14px!important;bottom:14px!important;max-width:calc(100vw - 28px)}.whatsapp-widget::after{inset:-12px;padding:9px;filter:blur(13px) saturate(1.45) drop-shadow(0 0 9px #11d9c1) drop-shadow(0 0 12px #ff4f9a)}}
+@media(max-width:430px){.wrap{width:calc(100% - 28px)}.brand .crest{width:39px;height:39px}.brand{gap:7px}.brand small{max-width:58vw;font-size:8px}.page-hero h1{font-size:clamp(33px,9.5vw,41px)}.page-section{padding-block:42px}.page-card{padding-bottom:18px}.page-card img{aspect-ratio:4/3}.programme-groups article{padding:18px 16px}.programme-groups li{padding:10px 0}.photo-strip{grid-template-columns:1fr}.photo-strip img{max-height:none}.foot-main{grid-template-columns:1fr 1fr;gap:20px 12px}.whatsapp-widget{right:12px!important;bottom:12px!important}}
+@media(prefers-reduced-motion:reduce){.whatsapp-widget,.whatsapp-widget::before,.whatsapp-widget::after{animation:none!important}.whatsapp-widget::after{opacity:.45;filter:blur(9px)}}
+/* More visible color-cycling ribbon and radiant flare. */
+.whatsapp-widget{position:fixed!important;right:24px!important;bottom:22px!important;animation:wa-heartbeat 1.65s ease-in-out infinite,wa-aura 2.8s ease-in-out infinite;box-shadow:0 0 10px 3px #18d9c577,0 0 22px 7px #a33dff4d,0 0 34px 12px #ff40863b}
+.whatsapp-widget::before{inset:-4px;padding:3px;opacity:1;filter:drop-shadow(0 0 4px #4fffe2);animation:wa-hue-ring 3.6s linear infinite}
+.whatsapp-widget::after{inset:-16px;padding:11px;opacity:.9;filter:blur(16px) saturate(1.8) hue-rotate(0deg);animation:wa-hue-glow 3.6s linear infinite,wa-flare-pulse 1.65s ease-in-out infinite}
+@keyframes wa-hue-ring{to{filter:hue-rotate(360deg) drop-shadow(0 0 5px #5bfff0)}}
+@keyframes wa-hue-glow{to{filter:blur(16px) saturate(1.9) hue-rotate(360deg)}}
+@keyframes wa-flare-pulse{0%,100%{opacity:.55;scale:.96}48%{opacity:1;scale:1.12}}
+@keyframes wa-aura{0%,100%{box-shadow:0 0 9px 2px #19dec177,0 0 19px 6px #a33dff4d,0 0 30px 10px #ff40863b}50%{box-shadow:0 0 13px 4px #32eff4aa,0 0 28px 10px #dc45ffaa,0 0 42px 15px #ffb52e66}}
+@media(max-width:760px){.whatsapp-widget{right:14px!important;bottom:14px!important}.whatsapp-widget::after{inset:-13px;padding:9px;filter:blur(14px) saturate(1.8) hue-rotate(0deg)}}
+@media(prefers-reduced-motion:reduce){.whatsapp-widget,.whatsapp-widget::before,.whatsapp-widget::after{animation:none!important}.whatsapp-widget::after{opacity:.62;scale:1;filter:blur(11px) saturate(1.5)}}
+/* Keep site navigation available while scrolling on desktop and mobile. */
+body>header{position:sticky!important;top:0!important;z-index:100!important;background:rgba(251,250,246,.97)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 5px 18px #09271f16;isolation:isolate}html{scroll-padding-top:clamp(76px,9vw,118px)}[id]{scroll-margin-top:clamp(76px,9vw,118px)}
+@media(max-width:760px){body>header{top:0!important;min-height:72px;height:72px}.nav-in{min-height:72px}.nav-in nav{top:72px;max-height:calc(100dvh - 72px)}html{scroll-padding-top:82px}[id]{scroll-margin-top:82px}}
+
+/* Unified visual system and responsive polish. */
+:root{--g:#14533f;--d:#0a3028;--paper:#fbfaf5;--ink:#20342c;--line:#e8e2d1;--gold:#d3b66e;--gold-bright:#e6c96f;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+body{background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6}
+.wrap{width:min(1240px,calc(100% - 64px))}
+body>header{min-height:88px;height:auto;background:rgba(251,250,245,.96)!important;border-bottom:1px solid #e9e4d8;box-shadow:0 7px 24px #102d2410!important}
+.nav-in{min-height:88px;gap:24px}
+.brand{gap:12px}.brand>span:last-child{font-size:14px;letter-spacing:1.8px}.brand small{font-size:10px;letter-spacing:.1px;color:#68776d}
+.nav-in nav{justify-content:flex-end;gap:8px 13px;flex-wrap:wrap;font-size:13px;color:#354b40}
+.nav-in nav>a:not(.nav-cta){padding:8px 2px;transition:color .2s ease}
+.nav-in nav>a[aria-current=page]{color:var(--g);font-weight:700;box-shadow:inset 0 -2px var(--gold)}
+.nav-cta,.portal-toggle{min-height:42px;padding:10px 13px;border-radius:5px;font-size:12px;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.nav-cta:hover,.portal-toggle:hover{transform:translateY(-1px);box-shadow:0 5px 14px #09271f20}
+.page-hero{min-height:clamp(370px,42vw,530px);background:#123b31}
+.page-hero>img{object-position:center 32%;filter:saturate(.82)}
+.page-shade{background:linear-gradient(90deg,#08271fe8 0%,#10392dc4 48%,#0b281e36 100%),linear-gradient(0deg,#09271f40,transparent 45%)}
+.page-hero-copy{padding-block:clamp(62px,8vw,100px)}
+.page-hero h1{max-width:800px;font-size:clamp(44px,6vw,76px);letter-spacing:-1.5px}
+.page-hero h1 em{color:var(--gold-bright)}
+.page-hero-copy>p:last-child{max-width:670px;margin-top:20px;font-size:clamp(16px,1.5vw,19px);line-height:1.75}
+.eyebrow{font-size:11px;letter-spacing:2px}
+.page-section{padding-block:clamp(58px,7vw,94px)}
+.soft{background:#f2f1e9}
+.section-intro{margin-bottom:34px}.section-intro h2,.split h2,.contact-bottom h2,.admissions-layout h2{font-size:clamp(34px,3.5vw,46px);letter-spacing:-.5px}
+.section-intro>p:not(.eyebrow),.split>div>p:not(.eyebrow){max-width:720px;line-height:1.8;color:#5f7066}
+.page-cards{gap:22px}.page-card,.programme-groups article,.mode-grid article,.value-grid article,.contact-grid article,.campus-list article{border:1px solid #e8e2d1;border-radius:8px;box-shadow:0 8px 26px #173d2c0a;transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+.page-card:hover,.programme-groups article:hover,.mode-grid article:hover,.value-grid article:hover,.contact-grid article:hover,.campus-list article:hover{transform:translateY(-4px);border-color:#d5c58f;box-shadow:0 15px 34px #173d2c13}
+.page-card img{border-radius:7px 7px 0 0}.page-card h3,.programme-groups h2,.value-grid h3,.mode-grid h3,.contact-grid h2,.campus-list h3{line-height:1.3}
+.programme-groups{gap:20px}.programme-groups article{padding:27px}.programme-groups li{line-height:1.6}
+.notice{border-radius:0 6px 6px 0;background:#f5edda}
+.band{background:linear-gradient(120deg,#123d31,#1b5942);padding-block:clamp(40px,5vw,62px)}
+.button{border-radius:5px;min-height:46px;padding:13px 18px;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.button:hover{transform:translateY(-2px);box-shadow:0 7px 18px #09271f24}
+.feature-image,.contact-bottom>img{border-radius:8px}
+.photo-strip{gap:10px;background:transparent}.photo-strip img{border-radius:6px}
+footer{background:#082e28}.foot-main{padding-block:45px 34px}.foot-main>div{font-size:13px;line-height:1.8}.foot-bottom{padding-block:16px}
+.motion-item{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.motion-item.motion-visible{opacity:1;transform:none}
+.pointer-card{transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .22s ease,box-shadow .24s ease,border-color .24s ease}
+.whatsapp-widget{animation:none!important;box-shadow:0 8px 22px #06281f38!important}
+.whatsapp-widget::before{animation:none!important;filter:drop-shadow(0 0 3px #4fffe2)!important}
+.whatsapp-widget::after{animation:none!important;opacity:.34!important;filter:blur(11px) saturate(1.2)!important}
+@media(max-width:1080px){
+ body>header{min-height:72px;height:72px}.nav-in{min-height:72px}
+ .menu{display:flex;width:44px;height:44px;flex:0 0 44px;border:1px solid #dcd8ca;border-radius:5px;background:#fff;align-items:center;gap:5px}
+ .menu span{height:2px;border-radius:2px}
+ .nav-in nav{display:none;position:absolute;top:72px;left:0;right:0;width:100%;height:auto;max-height:calc(100dvh - 72px);overflow-y:auto;padding:14px max(24px,calc((100vw - 900px)/2)) 22px;background:var(--paper);box-shadow:0 16px 30px #102d2420;align-items:stretch;flex-direction:column;flex-wrap:nowrap;gap:0}
+ .nav-in nav.open{display:flex}.nav-in nav>a:not(.nav-cta){padding:12px 2px;border-bottom:1px solid var(--line)}
+ .portal-wrap{padding:8px 0;border-bottom:1px solid var(--line)}.portal-toggle{width:100%;justify-content:space-between}
+ .portal-menu{position:static;margin-top:7px;box-shadow:none;border-radius:5px}.nav-cta{display:block;text-align:center;margin-top:9px}
+}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 36px)}.brand{gap:9px}.brand>span:last-child{font-size:12px}.brand small{max-width:58vw;font-size:9px}
+ .page-hero{min-height:clamp(330px,78vw,430px)}.page-hero>img{object-position:center 24%}.page-hero-copy{padding-block:46px}
+ .page-hero h1{font-size:clamp(40px,10vw,54px)}.page-hero-copy>p:last-child{font-size:15px}
+ .page-section{padding-block:50px}.section-intro{margin-bottom:25px}
+ .page-cards,.programme-groups,.mode-grid,.value-grid,.campus-list,.contact-grid,.programme-details,.admissions-layout,.band-in,.split,.contact-bottom{grid-template-columns:1fr;gap:16px}
+ .page-card img{height:auto;aspect-ratio:16/10}.programme-groups article{padding:22px}.photo-strip{grid-template-columns:1fr}.photo-strip img{height:auto;max-height:420px}
+ .band{padding-block:36px}.foot-main{grid-template-columns:1fr 1fr;gap:22px 16px}.foot-main>.brand{grid-column:1/-1}
+ .whatsapp-widget{right:14px!important;bottom:14px!important}
+}
+@media(max-width:430px){.wrap{width:calc(100% - 28px)}.page-hero h1{font-size:clamp(36px,10.5vw,44px)}.programme-groups article{padding:19px 16px}.foot-main{grid-template-columns:1fr 1fr;gap:18px 12px}}
+@media(prefers-reduced-motion:reduce){.motion-item,.pointer-card,.page-card,.programme-groups article,.mode-grid article,.value-grid article,.contact-grid article,.campus-list article,.button,.nav-cta,.portal-toggle{transition:none!important;transform:none!important}}
+
+/* WhatsApp: restore the soft colored halo and gentle heartbeat. */
+.whatsapp-widget{animation:wa-heartbeat 2.1s ease-in-out infinite!important;box-shadow:0 0 12px 3px #20d9c46b,0 0 24px 8px #a044e84a,0 8px 22px #06281f38!important;transform-origin:center}
+.whatsapp-widget::before{inset:-4px!important;padding:3px!important;opacity:1!important;filter:drop-shadow(0 0 4px #4fffe2)!important;animation:wa-halo-turn 7s linear infinite!important}
+.whatsapp-widget::after{inset:-13px!important;padding:9px!important;opacity:.62!important;filter:blur(13px) saturate(1.45)!important;animation:wa-halo-pulse 2.1s ease-in-out infinite!important}
+@keyframes wa-heartbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.045)}24%{transform:scale(1)}38%{transform:scale(1.025)}50%,80%{transform:scale(1)}}
+@keyframes wa-halo-turn{to{transform:rotate(1turn)}}
+@keyframes wa-halo-pulse{0%,100%{opacity:.42;scale:.96}48%{opacity:.78;scale:1.07}}
+@media(max-width:760px){.whatsapp-widget::before{inset:-4px!important}.whatsapp-widget::after{inset:-11px!important}}
+@media(prefers-reduced-motion:reduce){.whatsapp-widget,.whatsapp-widget::before,.whatsapp-widget::after{animation:none!important}.whatsapp-widget::after{opacity:.48!important;scale:1!important}}
+
+/* Brighter cycling ribbon and multicolor flare; the widget stays anchored. */
+.whatsapp-widget{position:fixed!important;right:24px!important;bottom:22px!important;animation:wa-heartbeat 2.1s ease-in-out infinite!important;box-shadow:0 0 14px 4px #20d9c47a,0 0 29px 10px #a044e85e,0 8px 22px #06281f38!important}
+.whatsapp-widget::before,.whatsapp-widget::after{background:conic-gradient(from 0deg,#16e0d1,#348dff,#bc4cff,#ff438d,#ffb52b,#54ef70,#16e0d1)!important}
+.whatsapp-widget::before{animation:wa-hue-cycle 3.2s linear infinite!important;filter:drop-shadow(0 0 6px #63fff0)!important}
+.whatsapp-widget::after{inset:-17px!important;padding:12px!important;opacity:.92!important;filter:blur(17px) saturate(1.8)!important;animation:wa-flare-cycle 2.1s ease-in-out infinite,wa-hue-cycle 4.8s linear infinite!important}
+@keyframes wa-hue-cycle{to{filter:hue-rotate(360deg) drop-shadow(0 0 6px #63fff0)}}
+@keyframes wa-flare-cycle{0%,100%{opacity:.56;scale:.96;filter:blur(14px) saturate(1.5) drop-shadow(0 0 9px #1ce4db) drop-shadow(0 0 12px #ff438d)}48%{opacity:1;scale:1.13;filter:blur(20px) saturate(2) drop-shadow(0 0 17px #25f4e6) drop-shadow(0 0 23px #d743ff)}}
+@media(max-width:760px){.whatsapp-widget{right:14px!important;bottom:14px!important}.whatsapp-widget::after{inset:-14px!important;padding:10px!important}}
+@media(prefers-reduced-motion:reduce){.whatsapp-widget,.whatsapp-widget::before,.whatsapp-widget::after{animation:none!important}.whatsapp-widget::after{opacity:.62!important;scale:1!important;filter:blur(13px) saturate(1.5)!important}}
