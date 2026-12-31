@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home2/chresouniver/public_html/
+    - /bin/cp -f *.html styles.css script.js "$DEPLOYPATH"
+    - /bin/cp -R assets "chreso images" "$DEPLOYPATH"
